@@ -75,15 +75,7 @@
     .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 3rem; }
     .section-head h2 { margin: 0; max-width: 11ch; font: 500 clamp(2.7rem,5.4vw,5.8rem)/.94 "Manrope", sans-serif; letter-spacing: -.055em; }
     .section-head p { max-width: 38rem; margin: 0; color: var(--mist); font-size: 1.08rem; }
-    .map-shell { position: relative; border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.3); overflow: hidden; background: radial-gradient(circle at 50% 45%,rgba(115,135,126,.22),transparent 48%),#0d1816; }
-    .map-shell img { display: block; width: 100%; height: auto; }
-    .continent { fill: #1b2b27; stroke: #31463f; stroke-width: 1.5; }
-    .route { fill: none; stroke: var(--copper); stroke-width: 2.2; stroke-dasharray: 5 8; opacity: .82; }
-    .route-glow { fill: none; stroke: var(--acid); stroke-width: 6; opacity: .08; }
-    .pin { fill: var(--acid); stroke: #0b1412; stroke-width: 4; }
-    .map-label { fill: var(--ivory); font-size: 16px; font-weight: 680; paint-order: stroke; stroke: var(--ink); stroke-width: 5px; }
-    .map-caption { position: absolute; left: 1.5rem; bottom: 1.5rem; max-width: 24rem; padding: 1.15rem 1.25rem; border-radius: 1rem; background: rgba(11,20,18,.84); backdrop-filter: blur(12px); border: 1px solid var(--line); color: var(--mist); }
-    .map-caption strong { color: var(--ivory); display: block; margin-bottom: .25rem; }
+
     .chapter { display: grid; grid-template-columns: minmax(16rem,.72fr) minmax(0,1.28fr); gap: clamp(2rem,6vw,7rem); padding: clamp(5rem,9vw,9rem) clamp(1rem,5vw,5rem); border-top: 1px solid var(--line); }
     .chapter-copy { position: sticky; top: 8rem; align-self: start; }
     .chapter-index { color: var(--acid); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
@@ -135,7 +127,6 @@
       .stat { border-bottom: 1px solid var(--line); }
       .section-head, .chapter { grid-template-columns: 1fr; }
       .section-head h2 { max-width: 12ch; }
-      .map-label { font-size: 13px; }
       .chapter-copy { position: static; }
       .photo, .photo.tall { min-height: 31rem; }
     }
@@ -149,7 +140,6 @@
       .stat { min-height: 8rem; }
       .stat:last-child { grid-column: 1 / -1; }
       .journey, .chapter, .passions { padding-inline: 1rem; }
-      .map-caption { left: .75rem; right: .75rem; bottom: .75rem; }
       .gallery { grid-template-columns: 1fr; }
       .photo.wide { grid-column: auto; aspect-ratio: auto; }
       .photo, .photo.tall { min-height: 30rem; }
@@ -236,15 +226,32 @@
     <section class="journey" id="journey">
       <div class="section-head" data-reveal>
         <div><p class="eyebrow">Travel overview</p><h2>A life mapped through curiosity.</h2></div>
-        <p>The map is a narrative rather than a travel log. Each point opens into a chapter shaped by nature, food, history, science, and personal discovery.</p>
+        <p>Follow the travel routes, then take a closer look at the five European countries I visited.</p>
       </div>
-      <div class="map-shell" data-reveal>
-        <img src="upload/world_map.png" width="2029" height="775" loading="lazy" decoding="async" alt="World map tracing a journey from Pakistan through the United Arab Emirates, Türkiye, Europe, the United States, and Uruguay">
-        <a class="map-destination map-pakistan" href="#pakistan" aria-label="Open Pakistan chapter"></a>
-        <a class="map-destination map-usa" href="#united-states" aria-label="Open United States chapter"></a>
-        <a class="map-destination map-europe" href="#europe" aria-label="Open Europe and Türkiye chapter"></a>
-        <a class="map-destination map-uruguay" href="#uruguay" aria-label="Open Uruguay chapter"></a>
+      <div class="travel-maps" data-reveal>
+        <figure class="map-shell" aria-labelledby="world-map-caption">
+          <div class="map-art">
+            <img src="beyond-media/beyond-world-routes.webp" width="2000" height="1040" loading="lazy" decoding="async" alt="World map connecting Pakistan with the UAE and Türkiye, then Türkiye to Europe, Europe to the United States, and the United States to Uruguay">
+            <a class="map-destination map-pakistan" href="#pakistan" aria-label="Open Pakistan chapter"></a>
+            <a class="map-destination map-usa" href="#united-states" aria-label="Open United States chapter"></a>
+            <a class="map-destination map-europe" href="#europe" aria-label="Open Europe and Türkiye chapter"></a>
+            <a class="map-destination map-turkiye" href="#europe" aria-label="Open Europe and Türkiye chapter"></a>
+            <a class="map-destination map-uruguay" href="#uruguay" aria-label="Open Uruguay chapter"></a>
+          </div>
+          <figcaption id="world-map-caption">
+            <strong>World routes</strong>
+            <span>Pakistan · United Arab Emirates · Türkiye · Europe · United States · Uruguay</span>
+          </figcaption>
+        </figure>
+        <figure class="map-shell europe-map" aria-labelledby="europe-map-caption">
+          <img src="beyond-media/beyond-europe-detail.webp" width="1220" height="1000" loading="lazy" decoding="async" alt="Close-up of Europe with five countries highlighted and labeled">
+          <figcaption id="europe-map-caption">
+            <strong>Europe in detail</strong>
+            <span>Switzerland · Italy · Austria · Germany · France</span>
+          </figcaption>
+        </figure>
       </div>
+      <p class="map-credit">Routes and pins are illustrative. Map data from <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/">Natural Earth</a>.</p>
       <nav class="journey-nav" aria-label="Travel chapters">
         <a href="#pakistan">Pakistan</a>
         <a href="#united-states">United States</a>
@@ -272,7 +279,7 @@
     </section>
 
     <section class="chapter" id="europe">
-      <div class="chapter-copy" data-reveal><span class="chapter-index">Chapter 03</span><h2>Europe and Türkiye</h2><p>Architecture, markets, mountains, and living history. These journeys sharpened my eye for detail and deepened my appreciation for how food traditions carry science, craft, and identity.</p><div class="chapter-tags"><span>Architecture</span><span>Food culture</span><span>History</span><span>Alpine landscapes</span></div></div>
+      <div class="chapter-copy" data-reveal><span class="chapter-index">Chapter 03</span><h2>Europe and Türkiye</h2><p>From Switzerland and Austria to Italy, Germany, and France, I explored architecture, markets, mountains, and living history. These journeys sharpened my eye for detail and deepened my appreciation for how food traditions carry science, craft, and identity.</p><div class="chapter-tags"><span>Architecture</span><span>Food culture</span><span>History</span><span>Alpine landscapes</span></div></div>
       <div class="gallery">
         <figure class="photo wide"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/03-1000022671.jpg" alt="Muhammad Junaid Nawaz in an Alpine mountain landscape"></div><figcaption>The Alps, scale, silence, and perspective</figcaption></figure>
         <figure class="photo tall"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/06-1000022567.jpg" alt="Muhammad Junaid Nawaz at the Colosseum in Rome"></div><figcaption>Rome, history experienced at human scale</figcaption></figure>

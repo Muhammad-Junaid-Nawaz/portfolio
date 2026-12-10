@@ -37,6 +37,30 @@
   scheduleUpdate();
 
   const stage = document.querySelector('.orbit-stage');
+  const portrait = stage.querySelector('.orbit-portrait');
+  if (motion.matches) {
+    portrait.decode().then(() => {
+      if (!motion.matches) return;
+
+      const revealPortrait = () => {
+        if (motion.matches) portrait.classList.add('portrait-entering');
+      };
+
+      if (!('IntersectionObserver' in window)) {
+        revealPortrait();
+        return;
+      }
+
+      const entrance = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        entrance.disconnect();
+        revealPortrait();
+      }, { threshold: .1 });
+      entrance.observe(portrait);
+    }).catch(() => {
+      // Image loading remains independent of the entrance animation.
+    });
+  }
   const toggle = document.querySelector('.orbit-toggle');
   const cards = [...stage.querySelectorAll('.orbit-photo')].map((card, index, list) => {
     const inner = index % 2 === 1;
