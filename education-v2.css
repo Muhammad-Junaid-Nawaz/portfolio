@@ -1,49 +1,264 @@
-/* Additive motion enhancements for education.html. */
-.degree { position: relative; }
+/* Education uses the portfolio palette with depth on the academic panels. */
+.education-page {
+  --ink: var(--blue-ink);
+  --paper: var(--blue-fog);
+  --paper-deep: var(--blue-mist);
+  --line: var(--day-line);
+  --copper: var(--accent-ink);
+  --acid: var(--ice);
+  background: var(--blue-fog);
+}
 
-.degree::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
+.education-page :is(.site-header, .site-header.scrolled) {
+  background: var(--night);
+  color: var(--cream);
+  border-bottom: 1px solid var(--blue-line);
+}
+.education-page .site-nav a { color: var(--mist); }
+.education-page .site-nav a:is(:hover, [aria-current="page"]) {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: .4em;
+}
+.education-page :is(a, button):focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 4px; }
+.education-page :is(.site-header, .education-close, .site-footer) :is(a, button):focus-visible { outline-color: var(--ice); }
+
+.education-page .education-hero {
+  display: block;
+  min-height: 0;
+  padding: clamp(6.25rem, 10vw, 9rem) 0 clamp(2.1rem, 5vw, 4.5rem);
+  background: radial-gradient(ellipse at 50% 30%, #223456, transparent 60%), var(--night);
+  color: var(--cream);
+}
+.education-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.3rem;
+  text-align: center;
+}
+.education-hero-copy .eyebrow { margin-bottom: 1rem; color: var(--ice); }
+.education-hero-copy h1 {
+  max-width: none;
+  color: var(--cream);
+  font: 400 clamp(2.4rem, 6vw, 5.6rem)/.99 var(--display-serif);
+  letter-spacing: -.045em;
+}
+.education-hero-copy h1 em { display: block; color: var(--ice); font-style: italic; }
+.education-hero-copy > p:last-child { margin: 1rem auto 0; color: var(--mist); }
+.education-hero .status-dot { background: var(--accent); box-shadow: 0 0 0 .35rem #ff885f26; }
+.education-page .education-hero-visual {
+  width: min(100%, 84rem);
+  margin: clamp(.65rem, 2vw, 1.7rem) auto 0;
+}
+.education-hero-visual::before { content: none; }
+.education-campus { margin: 0; }
+.education-page .education-photo img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+  filter: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 7% 98%, transparent);
+}
+.campus-names {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: .6rem;
+  padding: .65rem clamp(.55rem, 3vw, 2rem) 0;
+  color: var(--ice);
+  text-align: center;
+  font-size: clamp(.75rem, 1.45vw, 1rem);
+  line-height: 1.35;
+}
+.campus-names span { padding: .55rem .15rem 0; border-top: 1px solid var(--blue-line); }
+.education-hero-visual .education-disciplines {
+  justify-content: center;
+  margin: 1.2rem .8rem 0;
+}
+.education-disciplines span {
+  background: var(--panel);
+  color: var(--ice);
+  border: 1px solid var(--blue-line);
+  border-radius: 2rem;
+}
+
+.education-summary { border-bottom: 1px solid var(--day-line); }
+.education-summary span { color: var(--blue-copy); }
+.education-summary > p { background: var(--ice); color: var(--blue-copy); }
+.education-summary > p strong { color: var(--blue-ink); }
+
+.education-page :is(.academic-path, .education-close, .site-footer) { background: var(--night); color: var(--cream); }
+.education-page :is(.academic-path, .education-close) .section-kicker { color: var(--accent); }
+.academic-path-line span {
+  padding: .62em .78em;
+  border: 1px solid var(--blue-line);
+  border-radius: .4rem;
+  background: var(--panel);
+  color: var(--ice);
+  box-shadow: 0 .3rem 0 #050a16;
+}
+.academic-path-line span:last-child { border-color: #ff885f80; color: var(--cream); }
+.academic-path-line i { background: linear-gradient(90deg, var(--ice), var(--accent)); }
+.academic-path-statement { color: var(--mist); }
+
+.degree {
+  min-height: auto;
+  scroll-margin-top: 4.75rem;
+  isolation: isolate;
+}
+.degree-body { align-items: start; margin-top: clamp(2rem, 5vw, 5rem); }
+.degree-mark {
+  z-index: -1;
+  color: #6985b723;
   pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(500px 240px at 20% 0%, rgba(217, 255, 99, .10), transparent 70%);
-  transition: opacity .5s ease;
+  user-select: none;
+}
+.degree header > span, .degree-focus blockquote, .degree-focus > div span, .degree-metrics span { color: var(--blue-copy); }
+.degree-focus > div span { background: #f7faff; }
+.degree-focus > p { font-size: clamp(1.35rem, 2.25vw, 2.3rem); line-height: 1.36; }
+.degree-focus blockquote { border-color: var(--accent); }
+.degree-metrics {
+  display: grid;
+  grid-template-columns: minmax(5.4rem, .62fr) minmax(0, 1fr);
+  gap: 0;
+  background: #f7faff;
+  border: 1px solid var(--day-line);
+  border-block-start: 3px solid var(--accent);
+  border-radius: .6rem;
+  box-shadow: 0 6px 0 #9fb2d35c, 0 16px 22px #14234117;
+}
+.education-page .degree-metrics > div {
+  min-width: 0;
+  min-height: 0;
+  justify-content: center;
+  gap: .35rem;
+  padding: clamp(.75rem, 2vw, 1.15rem);
+  background: transparent;
+}
+.degree-metrics > div + div { border-inline-start: 1px solid var(--day-line); }
+.degree-metrics strong { font-size: clamp(1.5rem, 2.25vw, 2.3rem); overflow-wrap: anywhere; }
+.degree-metrics span { text-wrap: pretty; }
+.degree-mphil { background: var(--blue-mist); }
+.degree-duke { background: #e5edfa; }
+.degree-dvm {
+  --line: var(--blue-line);
+  background: var(--navy);
+  color: var(--cream);
+  border-color: var(--blue-line);
+}
+.degree-dvm .degree-mark { color: #b6c7ff16; }
+.degree-dvm header > p { color: var(--accent); }
+.degree-dvm header > span, .degree-dvm .degree-metrics span { color: var(--mist); }
+.degree-dvm .degree-focus > div span {
+  color: var(--mist);
+  background: var(--panel);
+  border-color: var(--blue-line);
+}
+.education-page .degree-dvm .degree-metrics { background: var(--panel); border-color: var(--blue-line); border-block-start-color: var(--accent); box-shadow: 0 6px 0 #080d1c, 0 16px 24px #060b1955; }
+.degree-dvm .degree-metrics > div + div { border-inline-start-color: var(--blue-line); }
+
+.education-value-grid {
+  gap: 1rem;
+  background: transparent;
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+}
+.education-value-grid article {
+  border: 1px solid var(--day-line);
+  border-radius: .6rem;
+  background: var(--blue-fog);
+  box-shadow: 0 4px 0 #9fb2d35c, 0 12px 25px #14234112;
+}
+.education-value-grid > div { display: grid; }
+.education-value-grid article p { color: var(--blue-copy); }
+.education-close > div:last-child p { color: var(--mist); }
+.education-close .button-primary {
+  --action-edge: var(--ice);
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+  background: var(--accent);
+  color: var(--night);
+}
+.education-close .button-primary:is(:hover, :focus-visible) {
+  border-color: var(--action-edge);
+  transform: none;
+}
+.education-page .site-footer {
+  max-width: none;
+  color: var(--mist);
+  border-top: 1px solid var(--blue-line);
+}
+.education-page .skip-link { background: var(--ice); color: var(--night); }
+
+@media (max-width: 900px) {
+  .education-page .site-nav { background: var(--night); border-color: var(--blue-line); }
+  .education-page .site-nav a { border-color: var(--blue-line); }
+  .education-summary > p { grid-column: auto; }
+
 }
 
-.degree > * { position: relative; z-index: 1; }
+@media (max-width: 600px) {
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .degree:hover::before { opacity: 1; }
+  .academic-path-line span { justify-self: start; }
+  .academic-path-line i { margin-inline-start: 1.4rem; width: 1px; height: 1.15rem; }
+  .degree-mark { right: 1rem; }
+  .education-value-grid article { min-height: 11rem; }
+}
 
-  .degree-metrics > div,
-  .education-value-grid article {
-    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+@media (prefers-reduced-motion: no-preference) {
+  .education-page.reveal-ready [data-reveal] {
+    transition: opacity .55s ease, translate .65s cubic-bezier(.2, .8, .2, 1),
+      transform .82s cubic-bezier(.2, .8, .2, 1);
   }
-
-  .degree-metrics > div:hover { transform: translateY(-3px); }
-  .education-value-grid article:hover { transform: translateY(-4px); }
-
-  .education-hero-visual img {
-    transition: object-position .45s ease, filter .45s ease;
+  .education-page.reveal-ready [data-reveal]:not(.visible, :focus-within, :target, :has(:target), section:target *) {
+    opacity: 0;
+    translate: 0 20px;
   }
+  .education-page.reveal-ready [data-reveal="depth"] {
+    transform: perspective(950px) translateZ(0) rotateX(0);
+    transform-origin: center bottom;
+  }
+  .education-page.reveal-ready [data-reveal="depth"]:not(.visible, :focus-within, :target, :has(:target), section:target *) {
+    transform: perspective(950px) translateZ(-72px) rotateX(15deg);
+    translate: 0 32px;
+  }
+  .education-page.reveal-ready [data-reveal]:focus-within { transition: none; }
 
-  .education-hero-visual:hover img { filter: saturate(.82) contrast(1.03); }
+
+  .education-depth-ready [data-education-depth] > :is(.degree-metrics, .academic-path-line, article) {
+    transform-origin: 50% 100%;
+    transform: perspective(760px) translate3d(0, var(--panel-drop, 0px), var(--panel-distance, 0px)) rotateX(var(--panel-pitch, 0deg));
+  }
+  .education-depth-ready [data-education-depth]:focus-within > *,
+  .education-depth-ready section:target [data-education-depth] > * { transform: none; }
+
+  @supports (animation-timeline: view()) {
+    .degree { view-timeline-name: --education-degree; }
+    .degree-mark {
+      animation: degree-number-drift linear both;
+      animation-timeline: --education-degree;
+      animation-range: entry 0% exit 100%;
+    }
+    .academic-path { view-timeline-name: --education-path; }
+    .academic-path-line i {
+      transform-origin: left top;
+      animation: education-path-draw linear both;
+      animation-timeline: --education-path;
+      animation-range: entry 10% cover 46%;
+    }
+  }
 }
 
-.education-word {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(16px);
-  animation: educationWordIn .6s cubic-bezier(.2, .7, .2, 1) forwards;
+@keyframes degree-number-drift {
+  from { transform: perspective(750px) translate3d(0, 3rem, -55px) rotateX(13deg); }
+  to { transform: perspective(750px) translate3d(0, -1.8rem, 0) rotateX(0); }
 }
-
-@keyframes educationWordIn {
-  to { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .degree::before { display: none; }
-  .education-word { opacity: 1; transform: none; animation: none; }
+@keyframes education-path-draw {
+  from { scale: .1; opacity: .3; }
+  to { scale: 1; opacity: 1; }
 }

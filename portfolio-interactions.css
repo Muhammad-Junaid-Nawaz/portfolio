@@ -1,0 +1,101 @@
+/* Shared feedback for portfolio actions, skill labels, and card entrances. */
+body :is(a:any-link:is(.button, .contact-email, .collection-link):not([aria-disabled="true"]), button:is(.menu-button, .credential-gallery-control, .scene-pause, .digital-pause):enabled) {
+  --interaction-edge: var(--accent, #ff885f);
+  --interaction-shade: #080e20b3;
+  transition:
+    translate .18s cubic-bezier(.2, .7, .3, 1),
+    filter .2s ease,
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+body a:any-link:is(.button-resume, .button-accent, .contact-email) { --interaction-edge: var(--ice, #b6c7ff); }
+
+@media (hover: hover) and (pointer: fine) {
+  body :is(a:any-link:is(.button, .contact-email, .collection-link):not([aria-disabled="true"]), button:is(.menu-button, .credential-gallery-control, .scene-pause, .digital-pause):enabled):hover {
+    translate: 0 -4px;
+    filter:
+      drop-shadow(0 3px 0 var(--interaction-edge))
+      drop-shadow(0 7px 10px var(--interaction-shade));
+  }
+
+  body :is(.tags > li, .team-orbit > span, .commercial-team > span, .project-methods > span, .degree-focus > div > span, .chapter-tags > span, .industry-case > div > span) {
+    transition: box-shadow .18s ease, outline-color .18s ease;
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+  }
+
+  body :is(.tags > li, .team-orbit > span, .commercial-team > span, .project-methods > span, .degree-focus > div > span, .chapter-tags > span, .industry-case > div > span):hover {
+    outline-color: var(--accent, #ff885f);
+    box-shadow: 0 3px 9px #b8502c38, inset 0 0 0 1px #ff885f48;
+  }
+}
+
+body :is(a:any-link:is(.button, .contact-email, .collection-link):not([aria-disabled="true"]), button:is(.menu-button, .credential-gallery-control, .scene-pause, .digital-pause):enabled):focus-visible {
+  filter:
+    drop-shadow(0 2px 0 var(--interaction-edge))
+    drop-shadow(0 5px 8px var(--interaction-shade));
+}
+
+body :is(a:any-link:is(.button, .contact-email, .collection-link):not([aria-disabled="true"]), button:is(.menu-button, .credential-gallery-control, .scene-pause, .digital-pause):enabled):active {
+  translate: 0 -1px;
+  filter: drop-shadow(0 1px 2px var(--interaction-shade));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-card-reveal="waiting"]:not(:target, :focus-within, :has(:target)) { opacity: 0; }
+  [data-card-reveal="entered"] {
+    animation: portfolio-card-enter .55s cubic-bezier(.22, .64, .33, 1) var(--card-reveal-delay, 0ms) backwards;
+  }
+  [data-card-reveal="entered"]:is(:target, :focus-within, :has(:target)) {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+/* The solid lower edge uses the same color as the hover border. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.immersive-home .hero-actions, .expertise-hero .actions, .education-close, .recognition-hero-copy, .contact-close) .button:any-link:hover {
+    border-color: var(--action-edge);
+    filter: none;
+    box-shadow: 0 4px 0 var(--action-edge), 0 9px 16px var(--interaction-shade);
+  }
+
+  :is(.immersive-home .hero-actions, .expertise-hero .actions, .education-close, .recognition-hero-copy, .contact-close) .button:any-link:active {
+    box-shadow: 0 1px 0 var(--action-edge), 0 3px 6px var(--interaction-shade);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready:is(.experience-page, .expertise-page, .beyond-page, .contact-page) [data-reveal] {
+    transition: opacity .55s ease, translate .65s cubic-bezier(.2, .8, .2, 1);
+  }
+  .reveal-ready:is(.experience-page, .expertise-page, .beyond-page, .contact-page) [data-reveal]:not(.visible, :focus-within, :target, :has(:target), section:target *, article:target *) {
+    opacity: 0;
+    translate: 0 20px;
+  }
+
+  .expertise-page.reveal-ready [data-reveal] :is(.skill-illustration, .product-mark, .digital-reel, .role-card > .glyph, .soft-card > .glyph, .digital-card > .glyph) {
+    clip-path: inset(0 round .32rem);
+    scale: 1;
+    transition: clip-path .8s cubic-bezier(.2, .8, .2, 1), scale .8s cubic-bezier(.2, .8, .2, 1);
+  }
+  .expertise-page.reveal-ready [data-reveal]:not(.visible, :focus-within, :target, :has(:target), section:target *, article:target *) :is(.skill-illustration, .product-mark, .digital-reel, .role-card > .glyph, .soft-card > .glyph, .digital-card > .glyph) {
+    clip-path: inset(6% 3% round .32rem);
+    scale: .97;
+  }
+}
+
+@keyframes portfolio-card-enter {
+  from { opacity: 0; translate: 0 .9rem; }
+  to { opacity: 1; translate: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body :is(a:any-link:is(.button, .contact-email, .collection-link):not([aria-disabled="true"]), button:is(.menu-button, .credential-gallery-control, .scene-pause, .digital-pause):enabled),
+  body :is(a:any-link:is(.button, .contact-email, .collection-link):not([aria-disabled="true"]), button:is(.menu-button, .credential-gallery-control, .scene-pause, .digital-pause):enabled):is(:hover, :active) {
+    translate: none;
+    transition: none;
+  }
+}

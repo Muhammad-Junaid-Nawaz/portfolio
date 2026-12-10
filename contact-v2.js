@@ -1,26 +1,32 @@
-/* Contact motion preview: bounded magnetic links for fine pointers only. */
 (() => {
-  const canAnimate = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
-  if (!canAnimate) return;
+  const hero = document.querySelector('.contact-hero');
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const layers = [['-halo', -20], ['-ring', 15], ['', 10]];
+  let frame = 0;
 
-  document.querySelectorAll('.contact-links a[data-magnetic]').forEach((link) => {
-    let frame = 0;
-    let offset = 0;
+  function resetPortrait() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    for (const [layer] of layers) {
+      hero.style.removeProperty('--portrait' + layer + '-x');
+      hero.style.removeProperty('--portrait' + layer + '-y');
+    }
+  }
 
-    link.addEventListener('pointermove', (event) => {
-      const bounds = link.getBoundingClientRect();
-      offset = Math.max(-6, Math.min(6, (event.clientX - bounds.left - bounds.width / 2) * .06));
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        link.style.setProperty('--contact-magnetic-x', `${offset.toFixed(1)}px`);
-        frame = 0;
-      });
-    });
-
-    link.addEventListener('pointerleave', () => {
-      if (frame) cancelAnimationFrame(frame);
+  hero.addEventListener('pointermove', event => {
+    if (!enabled.matches) return;
+    const bounds = hero.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
       frame = 0;
-      link.style.removeProperty('--contact-magnetic-x');
+      for (const [layer, distance] of layers) {
+        hero.style.setProperty('--portrait' + layer + '-x', x * distance + 'px');
+        hero.style.setProperty('--portrait' + layer + '-y', y * distance + 'px');
+      }
     });
   });
+  hero.addEventListener('pointerleave', resetPortrait);
+  enabled.addEventListener('change', resetPortrait);
 })();

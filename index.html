@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Muhammad Junaid Nawaz is a Meat Scientist, PhD Candidate, and DVM specializing in R&D, product development, meat quality, and food safety.">
-  <meta name="theme-color" content="#101816">
+  <meta name="theme-color" content="#0b1020">
   <title>Muhammad Junaid Nawaz | Meat Scientist</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Muhammad Junaid Nawaz Portfolio">
@@ -141,8 +141,8 @@ h1 em { color: var(--acid); font-style: normal; }
 .site-footer p:nth-child(2) { text-align: center; }
 .site-footer a { text-align: right; }
 
-[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-[data-reveal].visible { opacity: 1; transform: none; }
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal-ready [data-reveal]:is(.visible, :focus-within) { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
   .site-header { color: white; }
@@ -194,7 +194,7 @@ h1 em { color: var(--acid); font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  [data-reveal] { opacity: 1; transform: none; }
+  .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 
 /* Experience page */
@@ -302,9 +302,7 @@ h1 em { color: var(--acid); font-style: normal; }
   </style>
 
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="premium-enhancements.css">
   <link rel="stylesheet" href="responsive-fixes.css">
-  <script src="premium-enhancements.js" defer></script>
   <script src="responsive-fixes.js" defer></script>
 <style>/* Editorial homepage redesign, layered over the existing portfolio identity. */
 .hero{min-height:auto}
@@ -460,8 +458,13 @@ h1 em { color: var(--acid); font-style: normal; }
 
 .secondary-links{display:flex;flex-wrap:wrap;gap:.5rem 1.05rem}
 </style>
+  <link rel="stylesheet" href="portfolio-palette.css">
+  <link rel="stylesheet" href="immersive-home.css">
+  <script src="immersive-motion.js" defer></script>
+  <link rel="stylesheet" href="portfolio-interactions.css">
+  <script src="portfolio-interactions.js" defer></script>
 </head>
-<body>
+<body class="immersive-home">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="noise" aria-hidden="true"></div>
 
@@ -480,44 +483,83 @@ h1 em { color: var(--acid); font-style: normal; }
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-grid">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span class="status-dot"></span> Muhammad Junaid Nawaz</p>
-          <h1>Turning protein science into <em>better products.</em><span class="hero-specialty">Meat Scientist · Product Development &amp; Applied R&amp;D</span></h1>
-          <p class="hero-intro">I develop meat and poultry products, using formulation trials, yield and texture measurements, and sensory testing to guide product decisions.</p>
-          <p class="hero-credential">PhD Candidate, University of Georgia · DVM <span class="pd-hero-date">Available Summer 2027</span></p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Explore product development <span aria-hidden="true">↘</span></a>
-            <a class="button button-resume" href="Muhammad_Junaid_Nawaz_Resume.pdf">Résumé (PDF) <span aria-hidden="true">↗</span></a>
+      <div class="hero-stage">
+        <div class="scene-reel" aria-hidden="true">
+          <div class="scene-track">
+            <div class="scene-frames">
+              <div class="scene-card scene-card-photo">
+                <img src="home-media/jbs-prototype.webp" alt="" width="900" height="520" decoding="async">
+                <span>JBS prototype · Scale-up testing</span>
+              </div>
+              <div class="scene-card scene-card-yield">
+                <span>Unbreaded chicken nuggets</span>
+                <strong>+8.5<span> pp</span></strong>
+                <small>Cook yield with 1% citrus fiber</small>
+              </div>
+              <div class="scene-card scene-card-photo">
+                <img src="home-media/deli-feature.webp" alt="" width="600" height="400" decoding="async">
+                <span>Deli loaf · Imaging concept</span>
+              </div>
+              <div class="scene-card scene-card-commercial">
+                <span>Commercial product development</span>
+                <strong>Frankfurters</strong>
+                <small>Formulation through launch</small>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="hero-visual" data-reveal>
-          <div class="portrait-frame">
-            <img src="home-media/portrait-768.webp" srcset="home-media/portrait-480.webp 480w, home-media/portrait-768.webp 768w, home-media/portrait-1120.webp 1120w" sizes="(max-width: 850px) 90vw, 43vw" alt="Muhammad Junaid Nawaz" width="1120" height="1008" fetchpriority="high" decoding="async">
-            
-          </div>
-          <p class="portrait-caption">Muhammad Junaid Nawaz · Athens, Georgia</p>
+        <div class="scene-arch" aria-hidden="true"></div>
+        <div class="scene-portrait">
+          <img src="home-media/hero-cutout-720.png" srcset="home-media/hero-cutout-480.png 480w, home-media/hero-cutout-720.png 720w, home-media/hero-cutout.png 887w" sizes="(max-width: 720px) min(95vw, 464px), clamp(432px, 49vw, 784px)" alt="Portrait of Muhammad Junaid Nawaz in a navy suit" width="887" height="1774" fetchpriority="high" decoding="async">
         </div>
       </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Muhammad Junaid Nawaz</p>
+          <p class="hero-specialty">Meat Scientist · Product Development &amp; Applied R&amp;D</p>
+          <h1>Turning protein science into <em>better products.</em></h1>
+          <p class="hero-intro">I develop meat and poultry products, using formulation trials, yield and texture measurements, and sensory testing to guide product decisions.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+            <a class="button button-resume" href="Muhammad_Junaid_Nawaz_Resume.pdf">Résumé (PDF) <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-credential">PhD Candidate, University of Georgia · DVM</p>
+          <div class="hero-status">
+            <p class="hero-availability"><span aria-hidden="true"></span> Available Summer 2027</p>
+            <button type="button" class="scene-pause" hidden>Pause project reel</button>
+          </div>
+        </div>
+      </div>
+      <section class="hero-proof" aria-labelledby="hero-proof-title">
+        <div class="hero-proof-heading">
+          <p class="eyebrow">Product development</p>
+          <h2 id="hero-proof-title">From trial<br>to scale-up.</h2>
+        </div>
+        <a class="hero-proof-card hero-proof-launch" href="experience.html#industry">
+          <strong>Commercial launch</strong>
+          <span>Frankfurter formulation and process controls</span>
+        </a>
+        <a class="hero-proof-card hero-proof-yield" href="#feature-nuggets">
+          <strong>+8.5 percentage points</strong>
+          <span>Cook yield in an unbreaded nugget trial</span>
+        </a>
+        <a class="hero-proof-card hero-proof-scale" href="#feature-jbs">
+          <strong>Selected for scale-up</strong>
+          <span>Mango habanero nugget prototype at JBS</span>
+        </a>
+      </section>
     </section>
 
-
-<div class="pd-meta" aria-label="Portfolio highlights">
- <div><strong>Available Summer 2027</strong><small>Industry R&amp;D and product development</small></div>
- <div><strong>Formulation through launch</strong><small>Commercial frankfurter experience</small></div>
- <div><strong>Trials that guide decisions</strong><small>Yield, texture, and sensory testing</small></div>
-</div>
 <section class="pd-work section-pad" id="projects" aria-labelledby="pd-title">
   <div class="pd-intro">
-    <p class="pd-kicker"><span>01</span> The product development portfolio</p>
+    <p class="pd-kicker">Selected work</p>
     <h2 id="pd-title">Protein Product Development</h2>
     <p>From an industry prototype selected for scale up to formulation trials that put yield, texture, and sensory quality to the test.</p>
   </div>
   <nav class="pd-index" aria-label="Product development projects">
-    <a href="#feature-jbs"><span>01</span> JBS prototype</a><a href="#feature-nuggets"><span>02</span> Unbreaded nuggets</a><a href="#feature-sausage"><span>03</span> Breakfast sausage</a><a href="#feature-deli"><span>04</span> Fresh deli loaf</a>
+    <a href="#feature-jbs">JBS prototype</a><a href="#feature-nuggets">Unbreaded nuggets</a><a href="#feature-sausage">Breakfast sausage</a><a href="#feature-deli">Fresh deli loaf</a>
   </nav>
-  <article class="pd-feature" id="feature-jbs">
+  <article class="pd-feature" data-card-reveal id="feature-jbs">
     <div class="pd-feature-visual">
       <img src="home-media/jbs-prototype.webp" width="900" height="520" loading="lazy" decoding="async" alt="Plated mango habanero chicken nugget prototypes prepared by the JBS STEP team">
       <span class="pd-photo-label">JBS test kitchen · Prototype presentation</span>
@@ -532,7 +574,7 @@ h1 em { color: var(--acid); font-style: normal; }
   </article>
 
   <div class="pd-pair">
-    <article class="pd-tile pd-yield" id="feature-nuggets">
+    <article class="pd-tile pd-yield" data-card-reveal id="feature-nuggets">
       <p class="pd-kicker">02 / Premium retail concept</p>
       <h3>Unbreaded chicken nuggets</h3>
       <div class="pd-impact"><strong>+8.5</strong><span>percentage points<br>in cook yield</span></div>
@@ -564,7 +606,7 @@ h1 em { color: var(--acid); font-style: normal; }
         </div>
       </details>
     </article>
-    <article class="pd-tile pd-sausage" id="feature-sausage">
+    <article class="pd-tile pd-sausage" data-card-reveal id="feature-sausage">
       <p class="pd-kicker">03 / Foodservice concept</p>
       <h3>Chicken breakfast sausage</h3>
       <figure class="pd-evidence pd-direction" aria-labelledby="hard-chart-label">
@@ -585,7 +627,7 @@ h1 em { color: var(--acid); font-style: normal; }
     </article>
   </div>
 
-  <article class="pd-feature pd-deli" id="feature-deli">
+  <article class="pd-feature pd-deli" data-card-reveal id="feature-deli">
     <div class="pd-feature-visual pd-deli-visual">
       <img src="home-media/deli-feature.webp" width="570" height="292" loading="lazy" alt="Illustrated deli slice with example markings for a crack and a visible air pocket">
       <span class="pd-photo-label">Workflow illustration · Not model output</span>
@@ -604,7 +646,7 @@ h1 em { color: var(--acid); font-style: normal; }
     </details>
   </article>
 
-  <aside class="pd-route">
+  <aside class="pd-route" data-card-reveal>
     <div><p class="pd-kicker">Earlier commercialization</p><h3>Frankfurters from formulation to market</h3><p>Formulation, costing, specifications, and process controls supported a commercial launch.</p></div>
     <a class="pd-link" href="experience.html#industry">See the commercial experience <span aria-hidden="true">↗</span></a>
   </aside>
@@ -697,16 +739,18 @@ nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =>
   nav.classList.remove('open');
 }));
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('visible');
-    revealObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
 
-document.querySelectorAll('[data-reveal]').forEach((item) => revealObserver.observe(item));
+  document.querySelectorAll('[data-reveal]').forEach((item) => revealObserver.observe(item));
+  document.body.classList.add('reveal-ready');
+}
 
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
 

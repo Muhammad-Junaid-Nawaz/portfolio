@@ -1,50 +1,50 @@
 (() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const panels = [...document.querySelectorAll('[data-education-depth]')];
+  const nearby = new Set();
+  let observer;
+  let frame = 0;
 
-  const splitAccessibleHeading = (heading) => {
-    if (reducedMotion || heading.dataset.split) return;
-    const text = heading.textContent.trim().replace(/\s+/g, ' ');
-    if (!text) return;
+  function updateDepth() {
+    frame = 0;
+    const height = window.innerHeight;
+    for (const panel of nearby) {
+      const top = panel.getBoundingClientRect().top;
+      const progress = Math.max(0, Math.min(1, (height * 1.03 - top) / (height * .62)));
+      const remaining = (1 - progress) ** 1.35;
+      panel.style.setProperty('--panel-pitch', (remaining * 36) + 'deg');
+      panel.style.setProperty('--panel-distance', (remaining * -140) + 'px');
+      panel.style.setProperty('--panel-drop', (remaining * 68) + 'px');
+    }
+  }
 
-    heading.setAttribute('aria-label', text);
-    heading.dataset.split = 'true';
-    const fragment = document.createDocumentFragment();
+  function scheduleDepth() {
+    if (!motion.matches && !frame) frame = requestAnimationFrame(updateDepth);
+  }
 
-    text.split(' ').forEach((word, index) => {
-      const wrapper = document.createElement('span');
-      wrapper.setAttribute('aria-hidden', 'true');
-      const animatedWord = document.createElement('span');
-      animatedWord.className = 'education-word';
-      animatedWord.style.animationDelay = `${(index + 1) * 0.06}s`;
-      animatedWord.textContent = word;
-      wrapper.appendChild(animatedWord);
-      fragment.append(wrapper, document.createTextNode(' '));
-    });
-
-    heading.replaceChildren(fragment);
-  };
-
-  document.querySelectorAll('.degree header h2[data-split-words]').forEach(splitAccessibleHeading);
-
-  if (reducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
-
-  const heroImage = document.querySelector('.education-hero-visual img');
-  if (!heroImage) return;
-
-  let frame;
-  const reset = () => {
+  function setMotion() {
+    observer?.disconnect();
+    nearby.clear();
     cancelAnimationFrame(frame);
-    heroImage.style.objectPosition = '';
-  };
+    frame = 0;
+    if (motion.matches || !('IntersectionObserver' in window)) {
+      document.body.classList.remove('education-depth-ready');
+      return;
+    }
 
-  heroImage.parentElement.addEventListener('pointermove', (event) => {
-    const bounds = heroImage.getBoundingClientRect();
-    const x = Math.max(-4, Math.min(4, ((event.clientX - bounds.left) / bounds.width - .5) * 8));
-    const y = Math.max(-3, Math.min(3, ((event.clientY - bounds.top) / bounds.height - .5) * 6));
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      heroImage.style.objectPosition = `calc(50% + ${x}%) calc(50% + ${y}%)`;
-    });
-  });
-  heroImage.parentElement.addEventListener('pointerleave', reset);
+    observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) nearby.add(target);
+        else nearby.delete(target);
+      }
+      scheduleDepth();
+    }, { rootMargin: '20% 0px' });
+    panels.forEach(panel => observer.observe(panel));
+    document.body.classList.add('education-depth-ready');
+  }
+
+  window.addEventListener('scroll', scheduleDepth, { passive: true });
+  window.addEventListener('resize', scheduleDepth);
+  motion.addEventListener('change', setMotion);
+  setMotion();
 })();

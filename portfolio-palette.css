@@ -1,0 +1,19 @@
+/* Shared palette for the redesigned portfolio pages. */
+:root {
+  --night: #0a0e19;
+  --navy: #10182b;
+  --panel: #151e33;
+  --mist: #c0c8d9;
+  --ice: #b6c7ff;
+  --cream: #f5f2e9;
+  --blue-line: rgba(183, 198, 239, .24);
+  --blue-fog: #edf2fb;
+  --blue-mist: #dce6f7;
+  --blue-ink: #142341;
+  --blue-copy: #394966;
+  --day-line: rgba(32, 55, 96, .22);
+  --accent: #ff885f;
+  --accent-hover: #ffa988;
+  --accent-ink: #963719;
+  --display-serif: Georgia, "Times New Roman", serif;
+}

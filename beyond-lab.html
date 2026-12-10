@@ -120,8 +120,6 @@
     .site-footer { display: flex; justify-content: space-between; gap: 2rem; padding: 2rem clamp(1rem,5vw,5rem); color: var(--mist); border-top: 1px solid var(--line); font-size: .78rem; }
     .site-footer p { margin: 0; }
     .site-footer a { text-decoration: none; }
-    [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-    [data-reveal].visible { opacity: 1; transform: none; }
     @media (max-width: 900px) {
       .menu-button { display: flex; gap: .6rem; align-items: center; text-transform: uppercase; font-size: .7rem; letter-spacing: .1em; cursor: pointer; }
       .menu-button[aria-expanded="true"] .menu-lines { transform: rotate(45deg); }
@@ -159,13 +157,16 @@
       .passion:nth-child(n) { grid-column: auto; grid-row: auto; }
       .site-footer { flex-direction: column; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .photo img, [data-reveal] { transition: none; } [data-reveal] { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="beyond-v2.css">
   <link rel="stylesheet" href="responsive-fixes.css">
   <script src="beyond-v2.js" defer></script>
   <script src="responsive-fixes.js" defer></script>
+  <link rel="stylesheet" href="portfolio-palette.css">
+  <link rel="stylesheet" href="beyond-v2.css">
+  <link rel="stylesheet" href="portfolio-interactions.css">
+  <script src="portfolio-interactions.js" defer></script>
 </head>
 <body class="beyond-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -184,16 +185,44 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div data-reveal>
+    <section class="hero beyond-orbit-hero" aria-labelledby="beyond-title">
+      <div class="beyond-intro">
         <p class="eyebrow"><span class="status-dot"></span> Beyond</p>
-        <h1>Places, passions, and <em>perspective.</em></h1>
-        <p class="hero-intro">Travel has taught me to observe carefully, listen first, and remain curious. Beyond research, I find energy in landscapes, food traditions, wildlife, history, and the people who give every place its character.</p>
+        <h1 id="beyond-title">Places, passions, <span class="hero-title-line">and <em>perspective.</em></span></h1>
       </div>
-      <div class="hero-visual" data-reveal>
-        <img class="hero-image" src="upload/06-1000274985.jpg" alt="Muhammad Junaid Nawaz on the rocky coast of Punta Ballena, Uruguay">
+      <div class="orbit-stage">
+        <div class="orbit-guide orbit-guide-outer" aria-hidden="true"></div>
+        <div class="orbit-guide orbit-guide-inner" aria-hidden="true"></div>
+        <ul class="orbit-photos" aria-hidden="true">
+          <li class="orbit-photo"><img src="beyond-media/orbit/06-1000274985.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/world_map.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/10-1000006528.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/10-1000315346.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/01-1000253071.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/02-1000250342.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/03-1000196199.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/Smithsonian_Meuseum_DC.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/03-1000022671.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/06-1000022567.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/09-1000315556.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/10-1000275104.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/09-1000274932.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/colonia_uruguay.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/07-1000225363.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/04-1000022799.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/05-1000249004.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/02-1000006541.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/08-1000315371.jpg" alt="" decoding="async"></li>
+          <li class="orbit-photo"><img src="beyond-media/orbit/camping.jpg" alt="" decoding="async"></li>
+        </ul>
+        <img class="orbit-portrait" src="beyond-media/welcoming-portrait.png" alt="Muhammad Junaid Nawaz with arms open, wearing a gray sweatshirt and jeans" width="1086" height="1448" fetchpriority="high">
+      </div>
+      <div class="orbit-footer">
         <div class="hero-note"><strong>234 cities</strong><span>One expanding perspective</span></div>
+        <button class="orbit-toggle" type="button" hidden>Pause photo orbit</button>
       </div>
+      <p class="hero-intro">Travel has taught me to observe carefully, listen first, and remain curious. Beyond research, I find energy in landscapes, food traditions, wildlife, history, and the people who give every place its character.</p>
+      <a class="orbit-jump" href="#journey">Explore the journey <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="stats" aria-label="Travel summary">
@@ -204,61 +233,71 @@
       <div class="stat" data-reveal><strong>1,939</strong><span>Places explored</span></div>
     </section>
 
-    <section class="journey">
+    <section class="journey" id="journey">
       <div class="section-head" data-reveal>
         <div><p class="eyebrow">Travel overview</p><h2>A life mapped through curiosity.</h2></div>
         <p>The map is a narrative rather than a travel log. Each point opens into a chapter shaped by nature, food, history, science, and personal discovery.</p>
       </div>
       <div class="map-shell" data-reveal>
-        <img src="upload/world_map.png" alt="World map tracing a journey from Pakistan through the United Arab Emirates, Türkiye, Europe, the United States, and Uruguay">
+        <img src="upload/world_map.png" width="2029" height="775" loading="lazy" decoding="async" alt="World map tracing a journey from Pakistan through the United Arab Emirates, Türkiye, Europe, the United States, and Uruguay">
+        <a class="map-destination map-pakistan" href="#pakistan" aria-label="Open Pakistan chapter"></a>
+        <a class="map-destination map-usa" href="#united-states" aria-label="Open United States chapter"></a>
+        <a class="map-destination map-europe" href="#europe" aria-label="Open Europe and Türkiye chapter"></a>
+        <a class="map-destination map-uruguay" href="#uruguay" aria-label="Open Uruguay chapter"></a>
       </div>
+      <nav class="journey-nav" aria-label="Travel chapters">
+        <a href="#pakistan">Pakistan</a>
+        <a href="#united-states">United States</a>
+        <a href="#europe">Europe and Türkiye</a>
+        <a href="#uruguay">Uruguay</a>
+      </nav>
     </section>
 
-    <section class="chapter">
+    <section class="chapter" id="pakistan">
       <div class="chapter-copy" data-reveal><span class="chapter-index">Chapter 01</span><h2>Pakistan</h2><p>Home is where my curiosity about animals, agriculture, landscape, and culture first took shape. From the plains to the high mountains, it remains the point from which every journey begins.</p><div class="chapter-tags"><span>Wildlife</span><span>Mountains</span><span>Home</span></div></div>
-      <div class="gallery" data-reveal>
-        <figure class="photo wide"><img loading="lazy" src="upload/10-1000006528.jpg" alt="Muhammad Junaid Nawaz viewing the mountains of northern Pakistan"><figcaption>Northern Pakistan, landscape at a remarkable scale</figcaption></figure>
-        <figure class="photo tall"><img loading="lazy" src="upload/10-1000315346.jpg" alt="Muhammad Junaid Nawaz handling a trained raptor"><figcaption>A lifelong connection with animals and wildlife</figcaption></figure>
-        <figure class="photo tall"><img loading="lazy" src="upload/01-1000253071.jpg" alt="Muhammad Junaid Nawaz carefully holding a small snake"><figcaption>Curiosity that reaches beyond familiar species</figcaption></figure>
+      <div class="gallery">
+        <figure class="photo wide"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/10-1000006528.jpg" alt="Muhammad Junaid Nawaz viewing the mountains of northern Pakistan"></div><figcaption>Northern Pakistan, landscape at a remarkable scale</figcaption></figure>
+        <figure class="photo tall"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/10-1000315346.jpg" alt="Muhammad Junaid Nawaz handling a trained raptor"></div><figcaption>A lifelong connection with animals and wildlife</figcaption></figure>
+        <figure class="photo tall"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/01-1000253071.jpg" alt="Muhammad Junaid Nawaz carefully holding a small snake"></div><figcaption>Curiosity that reaches beyond familiar species</figcaption></figure>
       </div>
     </section>
 
-    <section class="chapter">
+    <section class="chapter" id="united-states">
       <div class="chapter-copy" data-reveal><span class="chapter-index">Chapter 02</span><h2>United States</h2><p>A professional home and an immense field of discovery. Cities, coastlines, aviation, museums, wildlife, and community experiences have made the United States a central chapter in my life.</p><div class="chapter-tags"><span>Science</span><span>Coastlines</span><span>Museums</span><span>Community</span></div></div>
-      <div class="gallery" data-reveal>
-        <figure class="photo wide"><img loading="lazy" src="upload/02-1000250342.jpg" alt="Muhammad Junaid Nawaz in front of the United States Capitol"><figcaption>Washington, history and public life</figcaption></figure>
-        <figure class="photo"><img loading="lazy" src="upload/03-1000196199.jpg" alt="Muhammad Junaid Nawaz seated in an aircraft cockpit"><figcaption>Aviation, engineering, and the joy of learning how things work</figcaption></figure>
-        <figure class="photo"><img loading="lazy" src="upload/Smithsonian_Meuseum_DC.jpg" alt="Muhammad Junaid Nawaz visiting the Smithsonian National Museum of Natural History in Washington, D.C."><figcaption>Smithsonian, natural history at monumental scale</figcaption></figure>
+      <div class="gallery">
+        <figure class="photo wide"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/02-1000250342.jpg" alt="Muhammad Junaid Nawaz in front of the United States Capitol"></div><figcaption>Washington, history and public life</figcaption></figure>
+        <figure class="photo"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/03-1000196199.jpg" alt="Muhammad Junaid Nawaz seated in an aircraft cockpit"></div><figcaption>Aviation, engineering, and the joy of learning how things work</figcaption></figure>
+        <figure class="photo"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/Smithsonian_Meuseum_DC.jpg" alt="Muhammad Junaid Nawaz visiting the Smithsonian National Museum of Natural History in Washington, D.C."></div><figcaption>Smithsonian, natural history at monumental scale</figcaption></figure>
       </div>
     </section>
 
-    <section class="chapter">
+    <section class="chapter" id="europe">
       <div class="chapter-copy" data-reveal><span class="chapter-index">Chapter 03</span><h2>Europe and Türkiye</h2><p>Architecture, markets, mountains, and living history. These journeys sharpened my eye for detail and deepened my appreciation for how food traditions carry science, craft, and identity.</p><div class="chapter-tags"><span>Architecture</span><span>Food culture</span><span>History</span><span>Alpine landscapes</span></div></div>
-      <div class="gallery" data-reveal>
-        <figure class="photo wide"><img loading="lazy" src="upload/03-1000022671.jpg" alt="Muhammad Junaid Nawaz in an Alpine mountain landscape"><figcaption>The Alps, scale, silence, and perspective</figcaption></figure>
-        <figure class="photo tall"><img loading="lazy" src="upload/06-1000022567.jpg" alt="Muhammad Junaid Nawaz at the Colosseum in Rome"><figcaption>Rome, history experienced at human scale</figcaption></figure>
-        <figure class="photo tall"><img loading="lazy" src="upload/09-1000315556.jpg" alt="Muhammad Junaid Nawaz in front of a mosque in Istanbul"><figcaption>Istanbul, culture spanning continents</figcaption></figure>
+      <div class="gallery">
+        <figure class="photo wide"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/03-1000022671.jpg" alt="Muhammad Junaid Nawaz in an Alpine mountain landscape"></div><figcaption>The Alps, scale, silence, and perspective</figcaption></figure>
+        <figure class="photo tall"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/06-1000022567.jpg" alt="Muhammad Junaid Nawaz at the Colosseum in Rome"></div><figcaption>Rome, history experienced at human scale</figcaption></figure>
+        <figure class="photo tall"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/09-1000315556.jpg" alt="Muhammad Junaid Nawaz in front of a mosque in Istanbul"></div><figcaption>Istanbul, culture spanning continents</figcaption></figure>
       </div>
     </section>
 
-    <section class="chapter">
+    <section class="chapter" id="uruguay">
       <div class="chapter-copy" data-reveal><span class="chapter-index">Chapter 04</span><h2>Uruguay</h2><p>Uruguay brought together many of the things I value most, livestock systems, regional food, generous landscapes, coastal light, and conversations with people working close to agriculture.</p><div class="chapter-tags"><span>Agriculture</span><span>Coast</span><span>Food</span><span>Photography</span></div></div>
-      <div class="gallery" data-reveal>
-        <figure class="photo wide"><img loading="lazy" src="upload/10-1000275104.jpg" alt="Sunset over the harbor at Punta del Este, Uruguay"><figcaption>Punta del Este, one of those evenings that asks you to stop</figcaption></figure>
-        <figure class="photo"><img loading="lazy" src="upload/09-1000274932.jpg" alt="Uruguayan beef and sausage prepared for tasting"><figcaption>Food culture understood through place and practice</figcaption></figure>
-        <figure class="photo"><img loading="lazy" src="upload/colonia_uruguay.jpg" alt="A handcrafted coffee cup in Colonia del Sacramento, Uruguay"><figcaption>Colonia del Sacramento, craft and everyday detail</figcaption></figure>
+      <div class="gallery">
+        <figure class="photo wide"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/10-1000275104.jpg" alt="Sunset over the harbor at Punta del Este, Uruguay"></div><figcaption>Punta del Este, one of those evenings that asks you to stop</figcaption></figure>
+        <figure class="photo"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/09-1000274932.jpg" alt="Uruguayan beef and sausage prepared for tasting"></div><figcaption>Food culture understood through place and practice</figcaption></figure>
+        <figure class="photo"><div class="photo-window"><img loading="lazy" decoding="async" src="upload/colonia_uruguay.jpg" alt="A handcrafted coffee cup in Colonia del Sacramento, Uruguay"></div><figcaption>Colonia del Sacramento, craft and everyday detail</figcaption></figure>
       </div>
     </section>
 
     <section class="passions">
       <div class="section-head" data-reveal><div><p class="eyebrow">Personal interests</p><h2>What keeps me curious.</h2></div><p>My interests are connected by observation. I enjoy noticing the material, biological, historical, and human details that make an experience memorable.</p></div>
-      <div class="passion-grid" data-reveal>
-        <div class="passion"><img loading="lazy" src="upload/07-1000225363.jpg" alt="A trained raptor from Auburn University"><span>Wildlife</span></div>
-        <div class="passion"><img loading="lazy" src="upload/04-1000022799.jpg" alt="Cheese and cured meat market in Italy"><span>Food culture</span></div>
-        <div class="passion"><img loading="lazy" src="upload/05-1000249004.jpg" alt="Fluorescent minerals glowing in a museum display"><span>Museums and natural history</span></div>
-        <div class="passion"><img loading="lazy" src="upload/02-1000006541.jpg" alt="Colorful hot air balloons at an outdoor festival"><span>Outdoor discovery</span></div>
-        <div class="passion"><img loading="lazy" src="upload/08-1000315371.jpg" alt="Muhammad Junaid Nawaz exploring a wetland boardwalk"><span>Nature</span></div>
-        <div class="passion"><img loading="lazy" src="upload/camping.jpg" alt="Muhammad Junaid Nawaz camping beside a tent in a wooded campground"><span>Camping</span></div>
+      <div class="passion-grid">
+        <div class="passion" data-card-reveal><img loading="lazy" decoding="async" src="upload/07-1000225363.jpg" alt="A trained raptor from Auburn University"><span>Wildlife</span></div>
+        <div class="passion" data-card-reveal><img loading="lazy" decoding="async" src="upload/04-1000022799.jpg" alt="Cheese and cured meat market in Italy"><span>Food culture</span></div>
+        <div class="passion" data-card-reveal><img loading="lazy" decoding="async" src="upload/05-1000249004.jpg" alt="Fluorescent minerals glowing in a museum display"><span>Museums and natural history</span></div>
+        <div class="passion" data-card-reveal><img loading="lazy" decoding="async" src="upload/02-1000006541.jpg" alt="Colorful hot air balloons at an outdoor festival"><span>Outdoor discovery</span></div>
+        <div class="passion" data-card-reveal><img loading="lazy" decoding="async" src="upload/08-1000315371.jpg" alt="Muhammad Junaid Nawaz exploring a wetland boardwalk"><span>Nature</span></div>
+        <div class="passion" data-card-reveal><img loading="lazy" decoding="async" src="upload/camping.jpg" alt="Muhammad Junaid Nawaz camping beside a tent in a wooded campground"><span>Camping</span></div>
       </div>
     </section>
 
@@ -284,20 +323,6 @@ nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =>
   menuButton.setAttribute('aria-expanded', 'false');
   nav.classList.remove('open');
 }));
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reducedMotion && 'IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
-  document.querySelectorAll('[data-reveal]').forEach((item) => revealObserver.observe(item));
-} else {
-  document.querySelectorAll('[data-reveal]').forEach((item) => item.classList.add('visible'));
-}
 
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
   </script>
