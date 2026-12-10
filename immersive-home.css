@@ -342,29 +342,7 @@
   color: var(--blue-ink);
 }
 .immersive-home .pd-sausage .pd-kicker { color: var(--blue-ink); }
-.immersive-home .pd-sausage :is(.pd-chart-note, .pd-direction-note) { color: var(--mist); }
-.immersive-home .pd-sausage .pd-result-list {
-  display: grid;
-  gap: .35rem;
-  border: 0;
-}
-.immersive-home .pd-sausage .pd-result-list li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: .65rem;
-  padding: .55rem .65rem;
-  border: 1px solid #455a80;
-  border-radius: .25rem;
-  background: #1b2b48;
-  color: var(--cream);
-}
-.immersive-home .pd-sausage .pd-result-list li:nth-child(even) { background: #243755; }
-.immersive-home .pd-sausage .pd-result-list strong { color: var(--ice); text-align: right; }
 .immersive-home .pd-sausage a:focus-visible { outline-color: var(--blue-ink); }
-.immersive-home .pd-impact { color: var(--accent); }
-.immersive-home .pd-bar-control { background: var(--ice); }
-.immersive-home .pd-bar-fiber { background: var(--accent); }
 
 .immersive-home :is(.experience, .expertise, .availability) { border-top: 1px solid var(--blue-line); }
 .immersive-home .experience {
